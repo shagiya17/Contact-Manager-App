@@ -1,0 +1,67 @@
+@model ContactManager.Models.Contact
+@{
+    var isAdd = Model.ContactId == 0;
+    var formAction = isAdd ? "Add" : "Edit";
+    ViewData["Title"] = isAdd ? "Add Contact" : "Edit Contact";
+}
+
+<h2>@ViewData["Title"]</h2>
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+<form asp-controller="Contact" asp-action="@formAction" asp-route-id="@(isAdd ? null : Model.ContactId)" method="post" data-unsaved-changes>
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label">First name</label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label">Last name</label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label">Phone</label>
+        <input asp-for="PhoneNumber" class="form-control" placeholder="(123) 456-7890" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+            <option value="">select a category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-dark">Save</button>
+    @if (isAdd)
+    {
+        <a asp-controller="Home" asp-action="Index" class="btn btn-dark">Cancel</a>
+    }
+    else
+    {
+        <a asp-controller="Contact" asp-action="Details" asp-route-id="@Model.ContactId" class="btn btn-dark">Cancel</a>
+    }
+</form>
+
+<div class="modal fade" id="unsavedChangesModal" tabindex="-1" aria-labelledby="unsavedChangesTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="unsavedChangesTitle">Unsaved changes</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Stay on this page"></button>
+            </div>
+            <div class="modal-body">You have unsaved changes. Are you sure you want to leave this page?</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Stay on page</button>
+                <button type="button" class="btn btn-danger" id="leaveWithoutSaving">Leave page</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,24 @@
+﻿@model ContactManager.Models.Contact
+@{
+    ViewBag.Title = "Add Contact";
+}
+<form asp-action="Add">
+    <div asp-validation-summary="All"></div>
+    <div class="form-floating mb-3">
+        <input asp-for="FirstName" class="form-control" placeholder="First Name" />
+        <label asp-for="FirstName">First Name</label>
+    </div>
+    <div class="form-floating mb-3">
+        <input asp-for="LastName" class="form-control" placeholder="Last Name" />
+        <label asp-for="LastName">Last Name</label>
+    </div>
+    <div class="form-floating mb-3">
+        <input asp-for="Email" class="form-control" placeholder="Email" />
+        <label asp-for="Email">Email</label>
+    </div>
+    <div class="form-floating mb-3">
+        <input asp-for="PhoneNumber" class="form-control" placeholder="Phone Number" />
+        <label asp-for="PhoneNumber">Phone Number</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Contact</button>
+</form>
